@@ -1,6 +1,11 @@
-import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
+import { createApp } from 'vue'
+import App from './App.vue'
+import router from './router'
+import '../assets/main.css'
+import { PrimeVue } from '@primevue/core'
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+const app = createApp(App)
+
+app.use(router)
+app.use(PrimeVue)
+app.mount('#app')
